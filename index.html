@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#140f0c" />
+  <title>Focus Café — a VR study room</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140f0c'/%3E%3Cpath d='M16 24h24v12a12 12 0 0 1-24 0z' fill='%23e9c68a'/%3E%3Cpath d='M40 28h5a6 6 0 0 1 0 12h-5' stroke='%23e9c68a' stroke-width='3' fill='none'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="scene" aria-label="3D café study room"></canvas>
+
+  <div id="intro" class="overlay">
+    <div class="intro-inner">
+      <p class="kicker">A VR study room</p>
+      <h1>Focus<br /><em>Café</em></h1>
+      <p class="lede">
+        A small café at the edge of everything. Four short books, one syllabus,
+        and a timer that keeps its promise. Nothing to scroll. No feed. Just a
+        room that eventually runs out.
+      </p>
+      <ul class="features">
+        <li><span>01</span>Pick a book from the shelf</li>
+        <li><span>02</span>Set twenty-five minutes aside</li>
+        <li><span>03</span>Let the room run out</li>
+      </ul>
+      <div class="intro-actions">
+        <button id="enter" class="primary" type="button">Enter the café</button>
+        <button id="enter-vr" class="ghost" type="button">Enter in VR</button>
+      </div>
+      <p class="fineprint">
+        Works on desktop, tablet and headset. No account, nothing to install.
+      </p>
+      <p id="intro-note" class="intro-note" hidden></p>
+    </div>
+    <div class="intro-foot">WebXR · keyboard + mouse · touch</div>
+  </div>
+
+  <div id="hud">
+    <header class="hud-top">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>Focus Café</strong>
+          <small>a quiet room for deep work</small>
+        </div>
+      </div>
+      <nav class="hud-actions">
+        <button id="btn-library" type="button"><span class="label">Library</span></button>
+        <button id="btn-sound" type="button" aria-pressed="true"><span class="label">Sound</span></button>
+        <button id="btn-vr" type="button"><span class="label">Enter VR</span></button>
+      </nav>
+    </header>
+
+    <div id="timer-chip" class="chip" hidden>
+      <span class="chip-dot"></span>
+      <span id="timer-time">25:00</span>
+      <span id="timer-mode">deep focus</span>
+      <span class="chip-actions">
+        <button id="timer-toggle" type="button">Pause</button>
+        <button id="timer-stop" type="button">End</button>
+      </span>
+    </div>
+
+    <div id="hint" class="hint"></div>
+
+    <aside id="library-panel" class="panel" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker">The reading room</p>
+          <h2>Library</h2>
+        </div>
+        <button id="panel-close" class="icon-btn" type="button" aria-label="Close library">×</button>
+      </div>
+      <div id="book-list" class="book-list"></div>
+      <div class="panel-foot">
+        <div class="stat-row">
+          <div><strong id="stat-sessions">0</strong><span>sessions</span></div>
+          <div><strong id="stat-minutes">0</strong><span>quiet minutes</span></div>
+        </div>
+        <div class="duration">
+          <span>Session length</span>
+          <div class="pills" id="duration-pills">
+            <button data-min="15" type="button">15</button>
+            <button data-min="25" type="button">25</button>
+            <button data-min="50" type="button">50</button>
+          </div>
+        </div>
+        <p class="panel-note">
+          Your place is saved automatically and never leaves this browser.
+        </p>
+      </div>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="errors" class="errors" role="alert" hidden></div>
+
+  <script>
+    // If the ES module never boots, say something useful instead of a black page.
+    setTimeout(function () {
+      if (!window.__focusCafeBooted) {
+        var box = document.getElementById("errors");
+        if (box) {
+          box.hidden = false;
+          box.textContent =
+            "The 3D room did not start. Serve the folder over HTTP (run serve.cmd) instead of opening index.html directly, then reload.";
+        }
+      }
+    }, 6000);
+  </script>
+  <noscript>
+    <div class="errors">This room needs JavaScript and WebGL.</div>
+  </noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
